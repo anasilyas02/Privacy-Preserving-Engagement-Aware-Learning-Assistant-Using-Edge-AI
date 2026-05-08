@@ -1,0 +1,584 @@
+/* AnalyticsChart.css - Advanced Styling */
+
+/* CSS Variables for consistent theming */
+:root {
+  --chart-bg: #ffffff;
+  --chart-text: #2d3748;
+  --chart-grid: #e2e8f0;
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.95);
+  --chart-tooltip-border: #e2e8f0;
+  --chart-legend-bg: #f7fafc;
+  --chart-line-focus: #8884d8;
+  --chart-line-engagement: #82ca9d;
+  --chart-line-attention: #ffc658;
+  --chart-area-focus: rgba(136, 132, 216, 0.2);
+  --chart-area-engagement: rgba(130, 202, 157, 0.2);
+  --chart-bar-focus: #8884d8;
+  --chart-bar-blink: #82ca9d;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --transition-default: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark mode variables */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chart-bg: #2d3748;
+    --chart-text: #f7fafc;
+    --chart-grid: #4a5568;
+    --chart-tooltip-bg: rgba(45, 55, 72, 0.95);
+    --chart-tooltip-border: #4a5568;
+    --chart-legend-bg: #1a202c;
+    --chart-line-focus: #9f7aea;
+    --chart-line-engagement: #68d391;
+    --chart-line-attention: #fbd38d;
+    --chart-area-focus: rgba(159, 122, 234, 0.2);
+    --chart-area-engagement: rgba(104, 211, 145, 0.2);
+    --chart-bar-focus: #9f7aea;
+    --chart-bar-blink: #68d391;
+  }
+}
+
+/* Main container */
+.analytics-chart {
+  background: var(--chart-bg);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition-default);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--chart-grid);
+}
+
+.analytics-chart:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Chart title */
+.chart-title {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--chart-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--chart-grid);
+  position: relative;
+}
+
+.chart-title::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 50px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--chart-line-focus), var(--chart-line-engagement));
+  border-radius: 2px;
+}
+
+/* Responsive container */
+.responsive-container {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  position: relative;
+}
+
+/* Custom tooltip styling */
+.custom-tooltip {
+  background: var(--chart-tooltip-bg);
+  border: 1px solid var(--chart-tooltip-border);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+  animation: tooltipFadeIn 0.2s ease;
+}
+
+.custom-tooltip .label {
+  color: var(--chart-text);
+  font-weight: 600;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--chart-grid);
+}
+
+.custom-tooltip .value {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  padding: 0.25rem 0;
+}
+
+.custom-tooltip .value-color {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+}
+
+.custom-tooltip .value-name {
+  color: var(--chart-text);
+  opacity: 0.8;
+}
+
+.custom-tooltip .value-number {
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Chart grid styling */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--chart-grid);
+  stroke-dasharray: 3 3;
+  opacity: 0.5;
+}
+
+/* Axis styling */
+.recharts-xAxis .recharts-cartesian-axis-tick-value,
+.recharts-yAxis .recharts-cartesian-axis-tick-value {
+  fill: var(--chart-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.recharts-xAxis .recharts-cartesian-axis-line,
+.recharts-yAxis .recharts-cartesian-axis-line {
+  stroke: var(--chart-grid);
+}
+
+.recharts-xAxis .recharts-cartesian-axis-ticks line,
+.recharts-yAxis .recharts-cartesian-axis-ticks line {
+  stroke: var(--chart-grid);
+}
+
+/* Legend styling */
+.recharts-legend-wrapper {
+  padding: 0.5rem 0 !important;
+  background: var(--chart-legend-bg);
+  border-radius: var(--radius-md);
+  margin-top: 1rem !important;
+}
+
+.recharts-legend-item {
+  padding: 0 0.5rem !important;
+}
+
+.recharts-legend-item-text {
+  color: var(--chart-text) !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-left: 0.5rem !important;
+}
+
+/* Line chart specific styling */
+.recharts-line-curve {
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.1));
+  transition: var(--transition-default);
+}
+
+.recharts-line-curve:hover {
+  stroke-width: 3 !important;
+}
+
+/* Area chart specific styling */
+.recharts-area-area {
+  transition: var(--transition-default);
+  opacity: 0.8;
+}
+
+.recharts-area-area:hover {
+  opacity: 1;
+}
+
+/* Bar chart specific styling */
+.recharts-bar-rectangle {
+  transition: var(--transition-default);
+  cursor: pointer;
+}
+
+.recharts-bar-rectangle:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
+
+/* Active dot styling */
+.recharts-active-dot circle {
+  r: 6;
+  stroke: white;
+  stroke-width: 2;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Loading state */
+.chart-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+}
+
+.chart-loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--chart-grid);
+  border-top-color: var(--chart-line-focus);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* No data state */
+.chart-no-data {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--chart-text);
+  opacity: 0.5;
+  gap: 1rem;
+}
+
+.chart-no-data svg {
+  width: 48px;
+  height: 48px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.chart-no-data p {
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Chart variations */
+.analytics-chart.compact {
+  padding: 0.75rem;
+}
+
+.analytics-chart.compact .chart-title {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.analytics-chart.borderless {
+  box-shadow: none;
+  border: none;
+}
+
+.analytics-chart.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.dark .analytics-chart.glass {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Animation keyframes */
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes chartPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Real-time update animation */
+.recharts-line-curve {
+  animation: drawLine 1s ease-out;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .analytics-chart {
+    padding: 1rem;
+  }
+  
+  .chart-title {
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .recharts-legend-item-text {
+    font-size: 0.75rem !important;
+  }
+}
+
+/* Print styles */
+@media print {
+  .analytics-chart {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    page-break-inside: avoid;
+  }
+  
+  .chart-title {
+    color: #000;
+  }
+}
+
+/* Custom tooltip component integration */
+.recharts-tooltip-wrapper {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+  transition: transform 0.1s ease !important;
+}
+
+.recharts-tooltip-wrapper:hover {
+  transform: translate(5px, -5px) !important;
+}
+
+/* Legend hover effects */
+.recharts-legend-item:hover .recharts-legend-item-text {
+  color: var(--chart-line-focus) !important;
+  transform: translateX(2px);
+}
+
+.recharts-legend-item:hover .recharts-surface {
+  transform: scale(1.2);
+}
+
+/* Brush styling (for charts with brush) */
+.recharts-brush rect:first-child {
+  fill: var(--chart-bg);
+  stroke: var(--chart-grid);
+}
+
+.recharts-brush .recharts-brush-slide {
+  fill: var(--chart-line-focus);
+  fill-opacity: 0.2;
+  stroke: none;
+}
+
+.recharts-brush .recharts-brush-traveller {
+  transform: translateY(-2px);
+}
+
+.recharts-brush .recharts-brush-traveller rect {
+  fill: var(--chart-line-focus);
+  stroke: white;
+  stroke-width: 2;
+  rx: 4;
+}
+
+/* Reference line styling */
+.recharts-reference-line line {
+  stroke: var(--chart-line-attention);
+  stroke-dasharray: 5 5;
+  stroke-width: 2;
+}
+
+.recharts-reference-line text {
+  fill: var(--chart-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Error boundary fallback */
+.chart-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+  color: #ef4444;
+  background: #fef2f2;
+  border-radius: var(--radius-lg);
+}
+
+.dark .chart-error {
+  background: #451a1a;
+  color: #fca5a5;
+}
+
+.chart-error svg {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  stroke: currentColor;
+}
+
+.chart-error p {
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+/* Chart type indicators */
+.chart-type-badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 1rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--chart-text);
+  opacity: 0.6;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Gradient definitions for charts */
+.chart-gradient-focus {
+  stop-color: var(--chart-line-focus);
+  stop-opacity: 0.8;
+}
+
+.chart-gradient-focus-stop {
+  stop-color: var(--chart-line-focus);
+  stop-opacity: 0.1;
+}
+
+.chart-gradient-engagement {
+  stop-color: var(--chart-line-engagement);
+  stop-opacity: 0.8;
+}
+
+.chart-gradient-engagement-stop {
+  stop-color: var(--chart-line-engagement);
+  stop-opacity: 0.1;
+}
+
+/* Data point labels */
+.recharts-label {
+  fill: var(--chart-text);
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+/* Grid pattern for dark mode */
+.dark .recharts-cartesian-grid-horizontal line,
+.dark .recharts-cartesian-grid-vertical line {
+  stroke-opacity: 0.2;
+}
+
+/* Performance optimization */
+.recharts-surface {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* High contrast mode support */
+@media (forced-colors: active) {
+  .recharts-line-curve {
+    stroke: CanvasText !important;
+  }
+  
+  .recharts-area-area {
+    fill: Canvas !important;
+  }
+  
+  .recharts-bar-rectangle {
+    fill: CanvasText !important;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .recharts-bar-rectangle:hover {
+    transform: none;
+  }
+  
+  .recharts-legend-item {
+    padding: 0.75rem 0.5rem !important;
+  }
+}
+
+/* Export styles */
+.analytics-chart.export-mode {
+  box-shadow: none;
+  border: none;
+  padding: 0;
+}
+
+.analytics-chart.export-mode .chart-type-badge {
+  display: none;
+}
+
+/* RTL support */
+[dir="rtl"] .chart-title::after {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .recharts-legend-item {
+  margin-right: 0 !important;
+  margin-left: 10px !important;
+}
+
+/* Custom scrollbar for brush */
+.recharts-brush::-webkit-scrollbar {
+  height: 4px;
+}
+
+.recharts-brush::-webkit-scrollbar-track {
+  background: var(--chart-grid);
+  border-radius: 4px;
+}
+
+.recharts-brush::-webkit-scrollbar-thumb {
+  background: var(--chart-line-focus);
+  border-radius: 4px;
+}

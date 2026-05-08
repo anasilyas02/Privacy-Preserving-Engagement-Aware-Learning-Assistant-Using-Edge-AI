@@ -1,0 +1,106 @@
+.focus-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+}
+
+.focus-meter.small {
+  transform: scale(0.8);
+}
+
+.focus-meter.medium {
+  transform: scale(1);
+}
+
+.focus-meter.large {
+  transform: scale(1.2);
+}
+
+.focus-meter-svg {
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+  animation: rotateIn 0.5s ease;
+}
+
+@keyframes rotateIn {
+  from {
+    transform: rotate(-180deg) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.score-text {
+  font-size: 24px;
+  font-weight: bold;
+  fill: currentColor;
+  animation: fadeIn 0.5s ease 0.3s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.score-label {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 15px;
+  text-align: center;
+  animation: slideUp 0.5s ease 0.2s both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulse animation for the circle */
+.focus-meter-svg circle:last-child {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px currentColor);
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .focus-meter-svg circle:first-child {
+    stroke: #333;
+  }
+  
+  .score-text {
+    fill: #e0e0e0;
+  }
+}
+.focus-meter {
+  text-align: center;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.focus-meter svg {
+  display: block;
+  margin: 0 auto;
+}
